@@ -246,7 +246,7 @@ async def send_message(message_data: MessageCreate, user_id: str = Depends(verif
             "type": "new_message",
             "message": message.dict(),
             "chat_id": message_data.chat_id
-        }),
+        }, cls=DateTimeEncoder),
         other_user_id
     )
     
