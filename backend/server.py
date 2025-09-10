@@ -167,7 +167,9 @@ async def get_current_user(user_id: str = Depends(verify_token)):
 # User endpoints
 @api_router.get("/users/search")
 async def search_users(phone: str, user_id: str = Depends(verify_token)):
-    users = await db.users.find({"phone": {"$regex": phone}, "id": {"$ne": user_id}}).to_list(10)
+    # Escape special regex characters in phone number
+    escaped_phone = re.escape(phone)
+    users = await db.users.find({"phone": {"$regex": escaped_phone}, "id": {"$ne": user_id}}).to_list(10)
     return [User(**user) for user in users]
 
 # Chat endpoints
